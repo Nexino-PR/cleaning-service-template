@@ -84,6 +84,11 @@ export default function Home() {
         businessName={client.businessName}
         phone={client.phone}
         address={client.serviceArea}
+        licenseNumber={client.licensePlaceholder}
+        legalLinks={[
+          { label: 'Política de Privacidad', href: '/privacy' },
+          { label: 'Términos y Aviso Legal', href: '/terminos' },
+        ]}
       />
     </>
   )
