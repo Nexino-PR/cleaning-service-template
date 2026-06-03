@@ -2,28 +2,57 @@
 
 import { useState } from 'react'
 import { Button } from '../ui/Button'
+import { cn } from '../../lib/cn'
 
 interface ContactFormData {
   name: string
   email: string
   phone: string
   message: string
+  website?: string
+}
+
+export interface ContactFormLabels {
+  heading?: string
+  name?: string
+  email?: string
+  phone?: string
+  message?: string
+  submit?: string
+  sending?: string
+  success?: string
 }
 
 interface ContactFormProps {
-  onSubmit?: (data: ContactFormData) => Promise<void>
+  onSubmit: (data: ContactFormData) => Promise<void>
   heading?: string
+  labels?: ContactFormLabels
+  className?: string
 }
 
-export function ContactForm({ onSubmit, heading = 'Get in Touch' }: ContactFormProps) {
+const defaultLabels: Required<ContactFormLabels> = {
+  heading: 'Get in Touch',
+  name: 'Name',
+  email: 'Email',
+  phone: 'Phone',
+  message: 'Message',
+  submit: 'Send Message',
+  sending: 'Sending...',
+  success: 'Message sent! We will get back to you shortly.',
+}
+
+export function ContactForm({ onSubmit, heading, labels, className }: ContactFormProps) {
+  const l = { ...defaultLabels, ...labels, heading: heading ?? labels?.heading ?? defaultLabels.heading }
   const [form, setForm] = useState<ContactFormData>({
     name: '',
     email: '',
     phone: '',
     message: '',
+    website: '',
   })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -32,95 +61,127 @@ export function ContactForm({ onSubmit, heading = 'Get in Touch' }: ContactFormP
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
-    if (onSubmit) {
+    setError(null)
+    try {
       await onSubmit(form)
-    } else {
-      await new Promise((r) => setTimeout(r, 800))
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al enviar el mensaje.')
+    } finally {
+      setSubmitting(false)
     }
-    setSubmitting(false)
-    setSubmitted(true)
   }
+
+  const fieldClass =
+    'w-full px-4 py-3 rounded-xl bg-card/70 backdrop-blur-md border border-border-glass/60 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 ease-soft'
 
   if (submitted) {
     return (
-      <section id="contact" className="py-20 bg-white">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
-          <div className="text-5xl mb-6">✓</div>
-          <p className="text-2xl font-heading font-semibold text-nexino-primary mb-3">
-            Message sent!
-          </p>
-          <p className="text-gray-600">We'll get back to you within one business day.</p>
+      <section className={cn('py-20', className)}>
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl bg-card/70 backdrop-blur-xl border border-border-glass/60 shadow-glass p-12 text-center">
+            <p className="text-2xl font-heading font-semibold text-foreground">
+              {l.success}
+            </p>
+          </div>
         </div>
       </section>
     )
   }
 
   return (
-    <section id="contact" className="py-20 bg-white">
+    <section id="contact" className={cn('py-20', className)}>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-heading font-bold text-nexino-primary text-center mb-12">
-          {heading}
+        <h2 className="text-3xl font-heading font-bold text-foreground text-center mb-10">
+          {l.heading}
         </h2>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              required
-              value={form.name}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexino-primary focus:border-transparent outline-none transition"
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              value={form.email}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexino-primary focus:border-transparent outline-none transition"
-            />
-          </div>
-          <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-              Phone
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              value={form.phone}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexino-primary focus:border-transparent outline-none transition"
-            />
-          </div>
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={5}
-              required
-              value={form.message}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexino-primary focus:border-transparent outline-none transition resize-none"
-            />
-          </div>
-          <Button type="submit" disabled={submitting} size="lg" className="w-full">
-            {submitting ? 'Sending...' : 'Send Message'}
-          </Button>
-        </form>
+        <div className="rounded-2xl bg-card/70 backdrop-blur-xl border border-border-glass/60 shadow-glass p-8">
+          <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Honeypot — hidden from humans, bots fill it and get silently dropped */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website ?? ''}
+                onChange={handleChange}
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                {l.name}
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                value={form.name}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                {l.email}
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                value={form.email}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+                {l.phone}
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                value={form.phone}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                {l.message}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                value={form.message}
+                onChange={handleChange}
+                className={cn(fieldClass, 'resize-none')}
+              />
+            </div>
+            {error && (
+              <p
+                role="alert"
+                className="text-sm text-destructive bg-destructive/10 border border-destructive/30 rounded-lg px-4 py-3"
+              >
+                {error}
+              </p>
+            )}
+            <Button
+              type="submit"
+              variant="gradient"
+              size="lg"
+              loading={submitting}
+              className="w-full"
+            >
+              {submitting ? l.sending : l.submit}
+            </Button>
+          </form>
+        </div>
       </div>
     </section>
   )

@@ -1,55 +1,145 @@
-interface HeroProps {
-  title: string
-  subtitle: string
-  ctaText: string
-  ctaHref: string
-  secondaryCtaText?: string
-  secondaryCtaHref?: string
-  backgroundImage?: string
+import * as React from 'react'
+import { cn } from '../../lib/cn'
+
+type HeroVariant = 'centered' | 'split' | 'image-right' | 'video'
+
+export interface HeroProps {
+  variant?: HeroVariant
+  children: React.ReactNode
+  className?: string
 }
 
-export function Hero({
-  title,
-  subtitle,
-  ctaText,
-  ctaHref,
-  secondaryCtaText,
-  secondaryCtaHref,
-  backgroundImage,
-}: HeroProps) {
+export function Hero({ variant = 'centered', children, className }: HeroProps) {
   return (
     <section
       role="region"
-      className="relative min-h-screen flex items-center justify-center bg-nexino-primary text-white"
-      style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}
-    >
-      {backgroundImage && (
-        <div className="absolute inset-0 bg-nexino-dark/70" />
+      className={cn(
+        'relative overflow-hidden min-h-[80vh] flex items-center bg-background text-foreground',
+        className
       )}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold leading-tight mb-6">
-          {title}
-        </h1>
-        <p className="text-lg sm:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
-          {subtitle}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href={ctaHref}
-            className="inline-flex items-center justify-center px-8 py-4 bg-nexino-accent text-white font-semibold rounded-lg hover:bg-nexino-accent/90 transition-colors text-lg"
-          >
-            {ctaText}
-          </a>
-          {secondaryCtaText && secondaryCtaHref && (
-            <a
-              href={secondaryCtaHref}
-              className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-nexino-primary transition-colors text-lg"
-            >
-              {secondaryCtaText}
-            </a>
-          )}
-        </div>
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-brand-soft"
+      />
+      <div
+        aria-hidden
+        className="absolute -top-32 left-1/2 -translate-x-1/2 -z-10 h-[60vh] w-[80vw] bg-gradient-brand opacity-20 blur-3xl rounded-full"
+      />
+      <div
+        className={cn(
+          'relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 animate-fade-up',
+          variant === 'centered' && 'text-center flex flex-col items-center',
+          variant === 'split' &&
+            'grid grid-cols-1 lg:grid-cols-2 gap-12 items-center',
+          variant === 'image-right' &&
+            'grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 items-center',
+          variant === 'video' && 'text-center flex flex-col items-center'
+        )}
+      >
+        {children}
       </div>
     </section>
+  )
+}
+
+Hero.Eyebrow = function HeroEyebrow({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded-full bg-brand/10 text-brand text-xs font-semibold tracking-wider uppercase px-3 py-1 mb-6 border border-brand/20',
+        className
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
+Hero.Title = function HeroTitle({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <h1
+      className={cn(
+        'font-heading font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-foreground',
+        className
+      )}
+    >
+      {children}
+    </h1>
+  )
+}
+
+Hero.Subtitle = function HeroSubtitle({
+  children,
+  className,
+  variant = 'centered',
+}: {
+  children: React.ReactNode
+  className?: string
+  variant?: HeroVariant
+}) {
+  return (
+    <p
+      className={cn(
+        'mt-6 text-lg sm:text-xl text-muted-foreground leading-relaxed',
+        (variant === 'centered' || variant === 'video') && 'max-w-2xl mx-auto',
+        className
+      )}
+    >
+      {children}
+    </p>
+  )
+}
+
+Hero.Actions = function HeroActions({
+  children,
+  className,
+  variant = 'centered',
+}: {
+  children: React.ReactNode
+  className?: string
+  variant?: HeroVariant
+}) {
+  return (
+    <div
+      className={cn(
+        'mt-10 flex flex-col sm:flex-row gap-4',
+        (variant === 'centered' || variant === 'video') && 'justify-center',
+        className
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+Hero.Media = function HeroMedia({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        'relative rounded-2xl overflow-hidden border border-border-glass/60 shadow-brand-lg',
+        className
+      )}
+    >
+      {children}
+    </div>
   )
 }
