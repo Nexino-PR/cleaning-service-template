@@ -70,7 +70,7 @@ export function Navbar({ businessName, links, ctaText, ctaHref, className }: Nav
           <button
             onClick={() => setMobileOpen((o) => !o)}
             className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             <span
               className={`block h-0.5 w-6 bg-foreground transition-all duration-200 ease-soft ${
