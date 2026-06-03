@@ -1,0 +1,8 @@
+export { ServiceBlock } from './ServiceBlock'
+export { Pricing } from './Pricing'
+export { Features } from './Features'
+export { Testimonials } from './Testimonials'
+export { Stats } from './Stats'
+export { CTASection } from './CTASection'
+export { LogoCloud } from './LogoCloud'
+export { FAQ } from './FAQ'
