@@ -3,12 +3,6 @@ import { cn } from '../../lib/cn'
 
 type HeroVariant = 'centered' | 'split' | 'image-right' | 'video'
 
-interface HeroContextValue {
-  variant: HeroVariant
-}
-
-const HeroContext = React.createContext<HeroContextValue>({ variant: 'centered' })
-
 export interface HeroProps {
   variant?: HeroVariant
   children: React.ReactNode
@@ -17,37 +11,35 @@ export interface HeroProps {
 
 export function Hero({ variant = 'centered', children, className }: HeroProps) {
   return (
-    <HeroContext.Provider value={{ variant }}>
-      <section
-        role="region"
+    <section
+      role="region"
+      className={cn(
+        'relative overflow-hidden min-h-[80vh] flex items-center bg-background text-foreground',
+        className
+      )}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-brand-soft"
+      />
+      <div
+        aria-hidden
+        className="absolute -top-32 left-1/2 -translate-x-1/2 -z-10 h-[60vh] w-[80vw] bg-gradient-brand opacity-20 blur-3xl rounded-full"
+      />
+      <div
         className={cn(
-          'relative overflow-hidden min-h-[80vh] flex items-center bg-background text-foreground',
-          className
+          'relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 animate-fade-up',
+          variant === 'centered' && 'text-center flex flex-col items-center',
+          variant === 'split' &&
+            'grid grid-cols-1 lg:grid-cols-2 gap-12 items-center',
+          variant === 'image-right' &&
+            'grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 items-center',
+          variant === 'video' && 'text-center flex flex-col items-center'
         )}
       >
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-brand-soft"
-        />
-        <div
-          aria-hidden
-          className="absolute -top-32 left-1/2 -translate-x-1/2 -z-10 h-[60vh] w-[80vw] bg-gradient-brand opacity-20 blur-3xl rounded-full"
-        />
-        <div
-          className={cn(
-            'relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 animate-fade-up',
-            variant === 'centered' && 'text-center flex flex-col items-center',
-            variant === 'split' &&
-              'grid grid-cols-1 lg:grid-cols-2 gap-12 items-center',
-            variant === 'image-right' &&
-              'grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 items-center',
-            variant === 'video' && 'text-center flex flex-col items-center'
-          )}
-        >
-          {children}
-        </div>
-      </section>
-    </HeroContext.Provider>
+        {children}
+      </div>
+    </section>
   )
 }
 
@@ -92,11 +84,12 @@ Hero.Title = function HeroTitle({
 Hero.Subtitle = function HeroSubtitle({
   children,
   className,
+  variant = 'centered',
 }: {
   children: React.ReactNode
   className?: string
+  variant?: HeroVariant
 }) {
-  const { variant } = React.useContext(HeroContext)
   return (
     <p
       className={cn(
@@ -113,11 +106,12 @@ Hero.Subtitle = function HeroSubtitle({
 Hero.Actions = function HeroActions({
   children,
   className,
+  variant = 'centered',
 }: {
   children: React.ReactNode
   className?: string
+  variant?: HeroVariant
 }) {
-  const { variant } = React.useContext(HeroContext)
   return (
     <div
       className={cn(

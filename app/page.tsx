@@ -5,9 +5,8 @@ import { Stats } from '@/src/components/sections/Stats'
 import { Features } from '@/src/components/sections/Features'
 import { FAQ } from '@/src/components/sections/FAQ'
 import { CTASection } from '@/src/components/sections/CTASection'
-import { ContactForm } from '@/src/components/forms/ContactForm'
+import { ContactFormWrapper } from '@/src/components/forms/ContactFormWrapper'
 import { Button } from '@/src/components/ui/Button'
-import { submitContactAction } from './actions/contact'
 import {
   client,
   navLinks,
@@ -75,15 +74,9 @@ export default function Home() {
       />
 
       <div id="contacto">
-        <ContactForm
+        <ContactFormWrapper
           heading={contactFormLabels.heading}
           labels={contactFormLabels}
-          onSubmit={async (data) => {
-            const result = await submitContactAction(data)
-            if (!result.ok) {
-              throw new Error(result.error ?? 'Error desconocido')
-            }
-          }}
         />
       </div>
 
