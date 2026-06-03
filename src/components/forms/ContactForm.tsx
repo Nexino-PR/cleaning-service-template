@@ -9,6 +9,7 @@ interface ContactFormData {
   email: string
   phone: string
   message: string
+  website?: string
 }
 
 export interface ContactFormLabels {
@@ -47,9 +48,11 @@ export function ContactForm({ onSubmit, heading, labels, className }: ContactFor
     email: '',
     phone: '',
     message: '',
+    website: '',
   })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -58,9 +61,15 @@ export function ContactForm({ onSubmit, heading, labels, className }: ContactFor
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
-    await onSubmit(form)
-    setSubmitting(false)
-    setSubmitted(true)
+    setError(null)
+    try {
+      await onSubmit(form)
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al enviar el mensaje.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const fieldClass =
@@ -88,6 +97,17 @@ export function ContactForm({ onSubmit, heading, labels, className }: ContactFor
         </h2>
         <div className="rounded-2xl bg-card/70 backdrop-blur-xl border border-border-glass/60 shadow-glass p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Honeypot — hidden from humans, bots fill it and get silently dropped */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website ?? ''}
+                onChange={handleChange}
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                 {l.name}
@@ -143,6 +163,14 @@ export function ContactForm({ onSubmit, heading, labels, className }: ContactFor
                 className={cn(fieldClass, 'resize-none')}
               />
             </div>
+            {error && (
+              <p
+                role="alert"
+                className="text-sm text-destructive bg-destructive/10 border border-destructive/30 rounded-lg px-4 py-3"
+              >
+                {error}
+              </p>
+            )}
             <Button
               type="submit"
               variant="gradient"
