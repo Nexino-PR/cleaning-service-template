@@ -37,6 +37,7 @@ export function Navbar({ businessName, links, ctaText, ctaHref, className }: Nav
         className
       )}
     >
+      <div aria-hidden className="h-1 w-full bg-gradient-brand" />
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <span className="text-xl font-heading font-bold text-foreground tracking-tight">
           {businessName}

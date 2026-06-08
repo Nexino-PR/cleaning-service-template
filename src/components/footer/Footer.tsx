@@ -26,7 +26,7 @@ export function Footer({
       className={cn('relative bg-background text-muted-foreground', className)}
       role="contentinfo"
     >
-      <div aria-hidden className="h-px bg-gradient-brand" />
+      <div aria-hidden className="h-1 bg-gradient-brand" />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-brand-soft opacity-40 pointer-events-none"
