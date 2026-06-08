@@ -1,10 +1,4 @@
 import {
-  Home,
-  Building2,
-  Factory,
-  FileCheck,
-  Calculator,
-  Zap,
   BadgeCheck,
   ShieldCheck,
   HandCoins,
@@ -21,75 +15,132 @@ export const client = {
 }
 
 export const navLinks: { label: string; href: string }[] = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: '¿Por qué nosotros?', href: '#por-que-nosotros' },
-  { label: 'Preguntas Frecuentes', href: '#faq' },
+  { label: 'Servicios', href: '#residencial' },
+  { label: 'Nosotros', href: '#por-que-nosotros' },
+  { label: 'Preguntas', href: '#faq' },
   { label: 'Contacto', href: '#contacto' },
 ]
 
 export const heroContent = {
-  eyebrow: 'Perito Electricista · Puerto Rico',
+  eyebrow: 'PERITO ELECTRICISTA · PUERTO RICO',
   title: 'Trabajos eléctricos seguros, certificados y bien hechos.',
-  subtitle:
-    'Residencial, comercial e industrial. Certificaciones eléctricas. Estimados gratis y sin compromiso.',
-  primaryCtaLabel: 'Llamar 787-466-0768',
-  secondaryCtaLabel: 'Ver servicios',
-  secondaryCtaHref: '#servicios',
+  phoneLabel: 'Llamar 787-466-0768',
+  tagline: 'Estimados gratis · Toda PR',
+  defaultPhoto: '/images/hero-residencial.webp',
+  defaultPhotoAlt: 'Electricista licenciado instalando tomacorrientes en una pared residencial',
 }
 
-export const stats: { value: string; label: string }[] = [
-  { value: 'Perito', label: 'Licenciado' },
-  { value: 'Gratis', label: 'Estimados' },
-  { value: 'Certificado', label: 'Trabajos' },
-  { value: 'Toda PR', label: 'Servicio' },
+export interface HeroService {
+  id: 'residencial' | 'comercial' | 'industrial'
+  label: string
+  photo: string
+  alt: string
+}
+
+export const heroServices: HeroService[] = [
+  {
+    id: 'residencial',
+    label: 'RESIDENCIAL',
+    photo: '/images/hero-residencial.webp',
+    alt: 'Electricista licenciado instalando tomacorrientes en una pared residencial',
+  },
+  {
+    id: 'comercial',
+    label: 'COMERCIAL',
+    photo: '/images/hero-comercial.webp',
+    alt: 'Electricista instalando una bombilla con luz cálida en un local comercial',
+  },
+  {
+    id: 'industrial',
+    label: 'INDUSTRIAL',
+    photo: '/images/hero-industrial.webp',
+    alt: 'Instalador autorizado trabajando en un panel eléctrico industrial',
+  },
 ]
 
-export interface ServiceItem {
+export interface ServiceSectionData {
+  id: HeroService['id']
+  number: string
+  title: string
+  lead: string
+  bullets: string[]
+  photo: string
+  photoAlt: string
+}
+
+export const serviceSections: ServiceSectionData[] = [
+  {
+    id: 'residencial',
+    number: '01',
+    title: 'Residencial',
+    lead:
+      'Tu casa funciona con electricidad. Cuando algo falla o necesitas algo nuevo, queremos que sea seguro, esté al código y dure años — no semanas.',
+    bullets: [
+      'Instalación y reemplazo de paneles eléctricos',
+      'Tomacorrientes, interruptores y abanicos de techo',
+      'Iluminación interior y exterior, dimmers y LED',
+      'Reparaciones de emergencia 24/7',
+    ],
+    photo: '/images/hero-residencial.webp',
+    photoAlt: 'Electricista trabajando en instalación residencial',
+  },
+  {
+    id: 'comercial',
+    number: '02',
+    title: 'Comercial',
+    lead:
+      'Negocios, oficinas, locales, restaurantes y plazas. Trabajos diurnos o nocturnos para que tu operación no pare.',
+    bullets: [
+      'Iluminación de locales y cartelería',
+      'Tomacorrientes especializados para equipos',
+      'Cumplimiento del código eléctrico para inspecciones',
+      'Mantenimiento preventivo programado',
+    ],
+    photo: '/images/hero-comercial.webp',
+    photoAlt: 'Instalación eléctrica en local comercial',
+  },
+  {
+    id: 'industrial',
+    number: '03',
+    title: 'Industrial',
+    lead:
+      'Fábricas, plantas y equipos de alto voltaje. Servicio especializado para entornos donde la confiabilidad y la seguridad no son negociables.',
+    bullets: [
+      'Paneles industriales y subestaciones',
+      'Cableado de alta tensión',
+      'Sistemas de respaldo y generadores',
+      'Diagnóstico y resolución de fallas en línea',
+    ],
+    photo: '/images/hero-industrial.webp',
+    photoAlt: 'Instalador autorizado trabajando en panel eléctrico industrial',
+  },
+]
+
+export const certificacionesPanel = {
+  sectionTitle: 'Más que electricidad',
+  photo: '/images/certificaciones.webp',
+  photoAlt: 'Lápiz sobre un plano arquitectónico con dimensiones eléctricas',
+  cards: [
+    {
+      title: 'Certificaciones Eléctricas',
+      description:
+        'Para venta de propiedad, permisos de construcción, AAA e inspecciones. Cumplen con el código eléctrico vigente y vienen firmadas por perito licenciado.',
+    },
+    {
+      title: 'Estimados Gratis',
+      description:
+        'Visita presencial o consulta por teléfono. Te decimos el costo antes de empezar — sin sorpresas, sin cargos ocultos.',
+    },
+  ],
+}
+
+export interface WhyUsItem {
   icon: LucideIcon
   title: string
   description: string
 }
 
-export const services: ServiceItem[] = [
-  {
-    icon: Home,
-    title: 'Residencial',
-    description:
-      'Instalaciones, paneles eléctricos, tomacorrientes, iluminación, abanicos y reparaciones en el hogar.',
-  },
-  {
-    icon: Building2,
-    title: 'Comercial',
-    description:
-      'Oficinas, locales comerciales, restaurantes y plazas. Trabajos diurnos o nocturnos según tu operación.',
-  },
-  {
-    icon: Factory,
-    title: 'Industrial',
-    description:
-      'Fábricas, plantas y equipos de alto voltaje. Servicio especializado para entornos industriales.',
-  },
-  {
-    icon: FileCheck,
-    title: 'Certificaciones Eléctricas',
-    description:
-      'Para venta de propiedad, permisos, AAA e inspecciones. Cumplen con el código eléctrico vigente.',
-  },
-  {
-    icon: Calculator,
-    title: 'Estimados Gratis',
-    description:
-      'Visita presencial o consulta por teléfono. Te decimos el costo antes de empezar.',
-  },
-  {
-    icon: Zap,
-    title: 'Emergencias',
-    description:
-      'Respuesta rápida cuando se va la luz o hay un problema urgente. Llámanos al 787-466-0768.',
-  },
-]
-
-export const whyUs: ServiceItem[] = [
+export const whyUs: WhyUsItem[] = [
   {
     icon: BadgeCheck,
     title: 'Perito Licenciado',
