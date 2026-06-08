@@ -92,7 +92,7 @@ export function ContactForm({ onSubmit, heading, labels, className }: ContactFor
   return (
     <section id="contact" className={cn('py-20', className)}>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-heading font-bold text-foreground text-center mb-10">
+        <h2 className="font-heading font-extrabold tracking-tight text-4xl sm:text-5xl text-foreground text-center mb-10">
           {l.heading}
         </h2>
         <div className="rounded-2xl bg-card/70 backdrop-blur-xl border border-border-glass/60 shadow-glass p-8">

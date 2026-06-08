@@ -30,7 +30,7 @@ export function CTASection({
             className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"
           />
           <div className="relative max-w-3xl">
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+            <h2 className="font-heading font-extrabold tracking-tight text-4xl sm:text-5xl lg:text-7xl leading-[1.05]">
               {title}
             </h2>
             <p className="mt-4 text-lg opacity-90 leading-relaxed">{description}</p>

@@ -40,7 +40,7 @@ export function FAQ({ title, subtitle, items, className }: FAQProps) {
         {(title || subtitle) && (
           <div className="mb-10 text-center">
             {title && (
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-foreground mb-3">
+              <h2 className="font-heading font-extrabold tracking-tight text-4xl sm:text-5xl lg:text-6xl text-foreground mb-3">
                 {title}
               </h2>
             )}
