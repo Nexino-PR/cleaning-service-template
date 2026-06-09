@@ -144,7 +144,7 @@ export function EditorialHero({
                     className={cn(
                       'text-left font-heading font-extrabold tracking-[0.15em] uppercase',
                       'text-lg sm:text-xl lg:text-2xl',
-                      'transition-all duration-200 ease-soft',
+                      'motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-soft',
                       'focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand rounded',
                       isActive ? 'opacity-100 translate-x-1' : 'opacity-70 hover:opacity-100'
                     )}
@@ -159,7 +159,7 @@ export function EditorialHero({
           <a
             href={phoneTel}
             aria-label={`Llamar a ${businessName} al ${phoneLabel.replace(/[^\d-]/g, '')}`}
-            className="font-heading font-extrabold text-2xl lg:text-3xl xl:text-4xl text-brand-foreground hover:underline underline-offset-4 transition-all duration-200 ease-soft"
+            className="font-heading font-extrabold text-2xl lg:text-3xl xl:text-4xl text-brand-foreground hover:underline underline-offset-4 motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-soft"
           >
             {phoneLabel}
           </a>
@@ -185,7 +185,7 @@ export function EditorialHero({
                 }}
                 className={cn(
                   'shrink-0 rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wider',
-                  'transition-all duration-200 ease-soft',
+                  'motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-soft',
                   'focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand',
                   isActive
                     ? 'bg-white text-foreground'
@@ -200,7 +200,7 @@ export function EditorialHero({
         <a
           href={phoneTel}
           aria-label={`Llamar a ${businessName} al ${phoneLabel.replace(/[^\d-]/g, '')}`}
-          className="mt-4 block text-center font-heading font-extrabold text-2xl py-3 rounded-2xl bg-white text-foreground shadow-brand-sm hover:shadow-brand-md transition-all duration-200 ease-soft"
+          className="mt-4 block text-center font-heading font-extrabold text-2xl py-3 rounded-2xl bg-white text-foreground shadow-brand-sm hover:shadow-brand-md motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-soft"
         >
           {phoneLabel}
         </a>
