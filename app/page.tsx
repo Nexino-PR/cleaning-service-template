@@ -1,18 +1,19 @@
 import { Navbar } from '@/src/components/navigation/Navbar'
-import { Hero } from '@/src/components/hero/Hero'
 import { Footer } from '@/src/components/footer/Footer'
-import { Stats } from '@/src/components/sections/Stats'
 import { Features } from '@/src/components/sections/Features'
 import { FAQ } from '@/src/components/sections/FAQ'
 import { CTASection } from '@/src/components/sections/CTASection'
+import { EditorialHero } from '@/src/components/sections/EditorialHero'
+import { EditorialServiceSection } from '@/src/components/sections/EditorialServiceSection'
+import { CertificacionesPanel } from '@/src/components/sections/CertificacionesPanel'
 import { ContactFormWrapper } from '@/src/components/forms/ContactFormWrapper'
-import { Button } from '@/src/components/ui/Button'
 import {
   client,
   navLinks,
   heroContent,
-  stats,
-  services,
+  heroServices,
+  serviceSections,
+  certificacionesPanel,
   whyUs,
   faqItems,
   ctaSection,
@@ -29,34 +30,40 @@ export default function Home() {
         ctaHref={client.phoneTel}
       />
 
-      <Hero variant="centered">
-        <Hero.Eyebrow>{heroContent.eyebrow}</Hero.Eyebrow>
-        <Hero.Title>{heroContent.title}</Hero.Title>
-        <Hero.Subtitle>{heroContent.subtitle}</Hero.Subtitle>
-        <Hero.Actions>
-          <Button
-            asChild
-            variant="gradient"
-            size="lg"
-            aria-label={`Llamar a ${client.businessName} al ${client.phone}`}
-          >
-            <a href={client.phoneTel}>{heroContent.primaryCtaLabel}</a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href={heroContent.secondaryCtaHref}>{heroContent.secondaryCtaLabel}</a>
-          </Button>
-        </Hero.Actions>
-      </Hero>
+      <EditorialHero
+        eyebrow={heroContent.eyebrow}
+        title={heroContent.title}
+        defaultPhoto={heroContent.defaultPhoto}
+        defaultPhotoAlt={heroContent.defaultPhotoAlt}
+        services={heroServices}
+        phoneLabel={heroContent.phoneLabel}
+        phoneTel={client.phoneTel}
+        tagline={heroContent.tagline}
+        businessName={client.businessName}
+      />
 
-      <Stats items={stats} />
-
-      <div id="servicios">
-        <Features
-          title="Servicios"
-          subtitle="Todo tipo de trabajos eléctricos, hechos a tiempo y con responsabilidad."
-          items={services}
+      {serviceSections.map((s, i) => (
+        <EditorialServiceSection
+          key={s.id}
+          id={s.id}
+          number={s.number}
+          title={s.title}
+          lead={s.lead}
+          bullets={s.bullets}
+          photo={s.photo}
+          photoAlt={s.photoAlt}
+          photoSide={i % 2 === 0 ? 'left' : 'right'}
+          ctaLabel="Llamar para estimado"
+          ctaHref={client.phoneTel}
         />
-      </div>
+      ))}
+
+      <CertificacionesPanel
+        sectionTitle={certificacionesPanel.sectionTitle}
+        photo={certificacionesPanel.photo}
+        photoAlt={certificacionesPanel.photoAlt}
+        cards={certificacionesPanel.cards}
+      />
 
       <div id="por-que-nosotros">
         <Features title="¿Por qué nosotros?" items={whyUs} columns={3} />
@@ -74,10 +81,7 @@ export default function Home() {
       />
 
       <div id="contacto">
-        <ContactFormWrapper
-          heading={contactFormLabels.heading}
-          labels={contactFormLabels}
-        />
+        <ContactFormWrapper heading={contactFormLabels.heading} labels={contactFormLabels} />
       </div>
 
       <Footer
